@@ -29,9 +29,6 @@ namespace Rusu_Sorin_Lab2.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<int?>("AuthorID")
-                        .HasColumnType("int");
-
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -41,8 +38,6 @@ namespace Rusu_Sorin_Lab2.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
-
-                    b.HasIndex("AuthorID");
 
                     b.ToTable("Author");
                 });
@@ -80,6 +75,46 @@ namespace Rusu_Sorin_Lab2.Migrations
                     b.ToTable("Book");
                 });
 
+            modelBuilder.Entity("Rusu_Sorin_Lab2.Models.BookCategory", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("BookID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("BookID");
+
+                    b.HasIndex("CategoryID");
+
+                    b.ToTable("BookCategory");
+                });
+
+            modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Category", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Category");
+                });
+
             modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Publisher", b =>
                 {
                     b.Property<int>("ID")
@@ -97,13 +132,6 @@ namespace Rusu_Sorin_Lab2.Migrations
                     b.ToTable("Publisher");
                 });
 
-            modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Author", b =>
-                {
-                    b.HasOne("Rusu_Sorin_Lab2.Models.Author", null)
-                        .WithMany("Authors")
-                        .HasForeignKey("AuthorID");
-                });
-
             modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Book", b =>
                 {
                     b.HasOne("Rusu_Sorin_Lab2.Models.Author", "Author")
@@ -119,9 +147,33 @@ namespace Rusu_Sorin_Lab2.Migrations
                     b.Navigation("Publisher");
                 });
 
-            modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Author", b =>
+            modelBuilder.Entity("Rusu_Sorin_Lab2.Models.BookCategory", b =>
                 {
-                    b.Navigation("Authors");
+                    b.HasOne("Rusu_Sorin_Lab2.Models.Book", "Book")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("BookID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Rusu_Sorin_Lab2.Models.Category", "Category")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Book", b =>
+                {
+                    b.Navigation("BookCategories");
+                });
+
+            modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Category", b =>
+                {
+                    b.Navigation("BookCategories");
                 });
 
             modelBuilder.Entity("Rusu_Sorin_Lab2.Models.Publisher", b =>

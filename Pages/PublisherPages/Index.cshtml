@@ -16,8 +16,6 @@
             <th>
                 @Html.DisplayNameFor(model => model.Publisher[0].PublisherName)
             </th>
-            <th>
-            </th>
             <th></th>
         </tr>
     </thead>
@@ -27,14 +25,11 @@
             string selectedRow = "";
             if (item.ID == Model.PublisherID)
             {
-                selectedRow = "table - success";
+                selectedRow = "table-success";
             }
-            <tr class=" @selectedRow ">
+            <tr class="@selectedRow">
                 <td>
                     @Html.DisplayFor(model => item.PublisherName)
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.Books)
                 </td>
                 <td>
                     <a asp - page="./Index" asp-route-id="@item.ID">Select</a> |
